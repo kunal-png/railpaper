@@ -290,6 +290,18 @@ func run() async {
         check((try? Data(contentsOf: vids2.appendingPathComponent("XYZ.mov"))) == apple, "aerial: restore after migration puts Apple's back")
     }
 
+    // change notices arrive on the main thread (the app's observers are main-actor code)
+    do {
+        final class Seen: @unchecked Sendable { var main: [Bool] = [] }
+        let seen = Seen()
+        let s = makeStore(CDN(v1), support: temp())
+        let o = NotificationCenter.default.addObserver(forName: ArtStore.didChange, object: s, queue: nil) { _ in seen.main.append(Thread.isMainThread) }
+        await Task.detached { await s.refresh() }.value
+        try? await Task.sleep(for: .milliseconds(200))
+        NotificationCenter.default.removeObserver(o)
+        check(!seen.main.isEmpty && seen.main.allSatisfy { $0 }, "didChange is posted on the main thread (\(seen.main))")
+    }
+
     // engine view
     do {
         let s = makeStore(CDN(v1), support: temp(), bundled: bundle(v1, worlds: ["a"]))
@@ -308,7 +320,13 @@ func siteCheck(_ dir: URL) async {
     let base = URL(string: "https://railpaper.pages.dev/art")!
     let fetch: ArtStore.Fetch = { url, max in
         guard url.host == "railpaper.pages.dev", url.path.hasPrefix("/art/") else { throw URLError(.badURL) }
-        let d = try Data(contentsOf: dir.appendingPathComponent(String(url.path.dropFirst())))
+        let d: Data
+        if dir.isFileURL { d = try Data(contentsOf: dir.appendingPathComponent(String(url.path.dropFirst()))) }
+        else {
+            let (data, r) = try await URLSession.shared.data(from: url)
+            guard (r as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
+            d = data
+        }
         if d.count > max { throw ArtError.tooBig(url.path) }
         return d
     }
@@ -321,7 +339,8 @@ func siteCheck(_ dir: URL) async {
 }
 
 if let i = CommandLine.arguments.firstIndex(of: "--site"), i + 1 < CommandLine.arguments.count {
-    await siteCheck(URL(fileURLWithPath: CommandLine.arguments[i + 1]))
+    let arg = CommandLine.arguments[i + 1]
+    await siteCheck(arg.hasPrefix("https://") ? URL(string: arg)! : URL(fileURLWithPath: arg))
 } else {
     await run()
 }

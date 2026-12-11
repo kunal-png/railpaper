@@ -43,10 +43,8 @@ final class App: NSObject, NSApplicationDelegate {
         if !settings.onboarded || (settings.lockScreen && !lockScreen.aerialReady) { showOnboarding() }
 
         // new art: now, then once a day
-        Task { await art.refresh() }
-        Timer.scheduledTimer(withTimeInterval: 24 * 3600, repeats: true) { [weak self] _ in
-            Task { await self?.art.refresh() }
-        }
+        checkForArt()
+        Timer.scheduledTimer(withTimeInterval: 24 * 3600, repeats: true) { [weak self] _ in self?.checkForArt() }
         lockScreen.start()
     }
 
@@ -65,7 +63,12 @@ final class App: NSObject, NSApplicationDelegate {
         catch { NSLog("Railpaper: login item: \(error)") }
     }
 
-    func checkForArt() { Task { await art.refresh() } }
+    func checkForArt() {
+        Task {
+            await art.refresh()
+            if let e = art.lastError { NSLog("Railpaper: art: \(e)") } else { NSLog("Railpaper: art v\(art.activeVersion): \(art.availableWorlds.joined(separator: ", "))") }
+        }
+    }
     func checkForUpdates() { updater.checkForUpdates(nil) }
 
     func restoreAndQuit() {

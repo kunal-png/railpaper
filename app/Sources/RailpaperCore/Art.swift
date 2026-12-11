@@ -66,7 +66,11 @@ public enum JSONValue: Codable, Sendable {
 
 public final class ArtStore: @unchecked Sendable {
     public typealias Fetch = @Sendable (URL, Int) async throws -> Data
+    /// Posted on the main thread whenever the available art changes.
     public static let didChange = Notification.Name("ArtStore.didChange")
+    private func announce() {
+        DispatchQueue.main.async { [self] in NotificationCenter.default.post(name: Self.didChange, object: self) }
+    }
     static let maxManifest = 2_000_000
     static let maxFile = 20_000_000 // jsDelivr's own limit
 
@@ -164,7 +168,7 @@ public final class ArtStore: @unchecked Sendable {
         try data.write(to: activeURL, options: .atomic)
         try sig.write(to: activeURL.appendingPathExtension("sig"), options: .atomic)
         lock.withLock { active = m }
-        NotificationCenter.default.post(name: Self.didChange, object: self)
+        announce()
     }
 
     // shared files first (the carriage, tunnels), then one world at a time
@@ -177,7 +181,7 @@ public final class ArtStore: @unchecked Sendable {
                 do { try await fetchFile(f, tag: m.tag); got = true }
                 catch { failed = error; break } // leave this world incomplete; try the next
             }
-            if got { NotificationCenter.default.post(name: Self.didChange, object: self) }
+            if got { announce() }
         }
         cleanUp(m)
         if let failed { lastError = failed; throw failed }
