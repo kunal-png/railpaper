@@ -35,6 +35,9 @@ grep -q 'railpaper-art' "$OUT/index.html" || { echo "couldn't mark index.html"; 
 # headers: a release's files never change; the pointer must always be fresh
 cat > "$OUT/_headers" <<'H'
 /*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-__RIDE_HASH__'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; worker-src 'self'; frame-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'; object-src 'none'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
@@ -45,4 +48,7 @@ cat > "$OUT/_headers" <<'H'
 /art/@art-*
   Cache-Control: public, max-age=31536000, immutable
 H
+# the live ride's one inline script is allowed by its hash
+RIDE_HASH="$(python3 -c "import re,hashlib,base64;s=open('$OUT/ride.html').read();print(base64.b64encode(hashlib.sha256(re.search(r'<script>(.*?)</script>',s,re.S).group(1).encode()).digest()).decode())")"
+sed -i '' "s|__RIDE_HASH__|$RIDE_HASH|" "$OUT/_headers"
 du -sh "$OUT" | awk '{print "site: " $1}'

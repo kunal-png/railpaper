@@ -1,5 +1,8 @@
 #!/bin/bash
 # Puts the Developer ID certificate into the login keychain, with its private key.
+# (The 2026 key was imported and then deleted from ~/.railpaper; it lives only in the
+# login keychain now. For a new certificate, make a request with Keychain Access >
+# Certificate Assistant, which keeps the key in the keychain from the start.)
 #   1. Upload ~/Desktop/Railpaper-DeveloperID.certSigningRequest at
 #      developer.apple.com > Certificates > + > "Developer ID Application" (G2 Sub-CA)
 #   2. Download the certificate it gives you, then run:

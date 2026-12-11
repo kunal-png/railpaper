@@ -244,49 +244,9 @@ const revealIO = new IntersectionObserver((entries) => {
 $$('.reveal').forEach((el) => revealIO.observe(el));
 
 // ------------------------------------------------------------ download
+// The buttons are plain links to the latest release's Railpaper.dmg: one click, no dialog.
 const project = 'kunal-png/railpaper';
 const repo = 'https://github.com/' + project;
-const dialog = $('#download-dialog');
-const installer = $('#installer');
-const message = $('#download-status');
-let releaseURL = document.querySelector('meta[name="railpaper-download"]')?.content;
-async function download() {
-  dialog.showModal();
-  installer.hidden = true;
-  installer.textContent = 'Download the installer';
-  message.textContent = 'Looking for the latest release…';
-  try {
-    if (!releaseURL) {
-      const response = await fetch('https://api.github.com/repos/' + project + '/releases?per_page=100', { signal: AbortSignal.timeout(6500) });
-      if (!response.ok && response.status !== 404) throw new Error('Release lookup failed');
-      const releases = response.ok ? await response.json() : [];
-      for (const release of releases) {
-        if (release.draft || release.prerelease) continue;
-        const dmg = release.assets.find((asset) => /^railpaper.*\.dmg$/i.test(asset.name));
-        if (dmg) { releaseURL = dmg.browser_download_url; break; }
-      }
-    }
-    if (releaseURL) {
-      installer.href = releaseURL;
-      installer.hidden = false;
-      message.textContent = 'Open the disk image, drag Railpaper into Applications, then open it. Your desktop turns into the window.';
-    } else {
-      message.textContent = 'The Mac installer hasn’t been released yet. The ride on this page is the real one, so stay as long as you like.';
-    }
-  } catch {
-    message.textContent = 'GitHub didn’t answer. The releases page has the latest installer.';
-    installer.href = repo + '/releases';
-    installer.textContent = 'Open the releases page';
-    installer.hidden = false;
-  }
-}
-$$('.download').forEach((b) => b.addEventListener('click', download));
-$('#dialog-close').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', (e) => {
-  if (e.target !== dialog) return;
-  const r = dialog.getBoundingClientRect();
-  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
-});
 
 // ------------------------------------------------------------ suggestions: a ticket
 const hosted = !!document.querySelector('meta[name="railpaper-server"]');

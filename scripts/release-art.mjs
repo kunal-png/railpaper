@@ -1,9 +1,11 @@
 // Publish a new art release:
 //   node scripts/release-art.mjs --version 2 [--worlds a,b,c]
 // Writes and signs assets/manifest.json and art-latest.json (the pointer the
-// app checks daily). Then commit, tag art-v<version>, and push yourself:
-//   git add assets art-latest.json* && git commit -m "Art v2" && git tag art-v2 && git push --follow-tags
-import { readFileSync, writeFileSync } from 'node:fs';
+// app checks daily). Then publish with scripts/deploy-site.sh.
+// The signing key lives in the login keychain (service "railpaper-art-key"),
+// never in a file: scripts/art-key.mjs puts it there.
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import crypto from 'node:crypto';
@@ -13,7 +15,10 @@ import { buildManifest, sharedFiles, signBytes } from './art-lib.mjs';
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
 const version = +arg('version');
 const worlds = arg('worlds', 'amber-dunes,alpine-meadows,moonlit-pines,spirit-meadow,drowned-city,lunar-line,christmas-eve').split(',');
-const key = crypto.createPrivateKey(readFileSync(join(homedir(), '.railpaper/art-key.pem')));
+const legacy = join(homedir(), '.railpaper/art-key.pem');
+const pem = existsSync(legacy) ? readFileSync(legacy, 'utf8')
+  : Buffer.from(execFileSync('/usr/bin/security', ['find-generic-password', '-s', 'railpaper-art-key', '-a', 'ed25519', '-w'], { encoding: 'utf8' }).trim(), 'base64').toString('utf8');
+const key = crypto.createPrivateKey(pem);
 const tag = `art-v${version}`;
 const root = 'assets';
 
