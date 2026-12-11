@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+*.key
+.env
+assets/**/*.raw.png
+upscale/
+.context/
+.superpowers/
+build/
+app/.build/
+*.pem
+.wrangler/
+cloudflare/.wrangler/

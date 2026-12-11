@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c2320">
+<meta name="description" content="Railpaper is a free Mac app that turns your desktop into an endless, calm train ride through painted worlds, seen from your seat by the window.">
+<title>Railpaper: a window seat for your Mac</title>
+<link rel="icon" href="media/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="media/seat-amber-dunes.webp">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#seat">Skip to the page</a>
+
+<header class="menubar" data-ui>
+  <a class="mb-name" href="#top">Railpaper</a>
+  <nav class="mb-links" aria-label="Main">
+    <a href="#journeys">Journeys</a>
+    <a href="#lock">Lock screen</a>
+    <a href="#next">Suggest a world</a>
+  </nav>
+  <div class="mb-right">
+    <button class="mb-item download" type="button">Download</button>
+    <button class="mb-item mb-tram" type="button" id="menu-button" aria-haspopup="menu" aria-expanded="false" aria-controls="ride-menu" aria-label="Railpaper menu: steer the ride">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M6.5 1.5h7a3 3 0 0 1 3 3v8a3 3 0 0 1-2.2 2.9l1.6 2.6h-1.8l-1.3-2.2H7.2L5.9 18H4.1l1.6-2.6A3 3 0 0 1 3.5 12.5v-8a3 3 0 0 1 3-3Zm-.5 3v4h8v-4Zm1 7a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm6 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg>
+    </button>
+    <time class="mb-clock" id="mb-clock"></time>
+  </div>
+
+  <div class="menu" id="ride-menu" role="menu" aria-label="Railpaper" hidden>
+    <p class="menu-title">Railpaper</p>
+    <div class="menu-speed" role="none">
+      <label for="speed">Speed <output id="speed-out">1.0×</output></label>
+      <input id="speed" type="range" min="0.4" max="2.5" step="0.1" value="1" role="menuitem">
+    </div>
+    <button role="menuitem" data-act="pause"><span>Pause</span><kbd>⌘P</kbd></button>
+    <hr><!-- taste-skill-ignore -->
+    <button role="menuitem" data-act="next">Next world</button>
+    <button role="menuitem" data-act="tunnel">Go through a tunnel</button>
+    <button role="menuitem" data-act="station">Roll through a station</button>
+    <button role="menuitem" data-act="bridge">Cross a bridge</button>
+    <hr><!-- taste-skill-ignore -->
+    <button role="menuitemcheckbox" data-act="carriage" aria-checked="true">Show carriage</button>
+    <button role="menuitemcheckbox" data-act="cold" aria-checked="false">Cold glass</button>
+    <hr><!-- taste-skill-ignore -->
+    <button role="menuitemcheckbox" data-act="lock" aria-checked="false">Train on the lock screen</button>
+    <p class="menu-note">This copy of the menu steers the ride on this page.</p>
+  </div>
+</header>
+
+<main id="top">
+<div class="journey">
+  <div class="stage" id="stage" aria-label="The Railpaper ride, running live">
+    <img class="poster" id="poster" src="media/seat-amber-dunes.webp" alt="A train carriage window looking out on sunset dunes" width="1600" height="900">
+    <video class="film" id="film" muted loop playsinline preload="none" poster="media/seat-moonlit-pines.webp" aria-hidden="true" data-src="media/moonlit-to-lunar.mp4"></video>
+    <div class="ride-slot" id="ride-slot"></div>
+    <div class="lockscreen" id="lockscreen" aria-hidden="true">
+      <div class="ls-status"><span>U.S.</span><span class="ls-battery"><i></i></span></div>
+      <p class="ls-date" id="ls-date"></p>
+      <p class="ls-time" id="ls-time"></p>
+      <form class="ls-user" id="ls-user">
+        <img src="media/app-icon.png" alt="" width="120" height="120">
+        <p class="ls-name">Window Seat</p>
+        <label class="sr-only" for="ls-pass">Password (any will do)</label>
+        <input id="ls-pass" type="password" placeholder="Enter Password" tabindex="-1" autocomplete="off">
+        <p class="ls-hint">Type anything and press Return to unlock</p>
+      </form>
+    </div>
+    <div class="stage-tools">
+      <p class="now" aria-live="polite"><span class="now-dot"></span><span id="now-name">Boarding</span></p>
+      <button class="tool" type="button" id="start-ride" hidden>Start the live ride</button>
+      <button class="tool" type="button" id="sound" aria-pressed="false">Sound off</button>
+    </div>
+  </div>
+
+  <section class="chapter" id="seat" data-chapter="seat">
+    <div class="panel"><i class="rivet" aria-hidden="true"></i><i class="rivet" aria-hidden="true"></i><i class="rivet" aria-hidden="true"></i><i class="rivet" aria-hidden="true"></i>
+      <h1>Your desktop is a window seat.</h1>
+      <p>Railpaper is a free Mac app that turns your wallpaper into a slow train through painted worlds. It never arrives anywhere. It isn’t meant to.</p>
+      <div class="actions">
+        <button class="btn btn-seat download" type="button">Download for Mac</button>
+        <span class="fine">Free, for macOS 26 and later</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="journeys" data-chapter="journeys">
+    <div class="panel"><i class="rivet" aria-hidden="true"></i><i class="rivet" aria-hidden="true"></i><i class="rivet" aria-hidden="true"></i><i class="rivet" aria-hidden="true"></i>
+      <h2>Through a tunnel, somewhere else.</h2>
+      <p>Every few minutes the line carries you into a new world: through a tunnel, slowly past a station platform, or out over a high bridge. Pick one and watch the window.</p>
+      <div class="choices" role="group" aria-label="Choose the next journey">
+        <button class="btn btn-quiet" type="button" data-journey="tunnel">Tunnel</button>
+        <button class="btn btn-quiet" type="button" data-journey="station">Station</button>
+        <button class="btn btn-quiet" type="button" data-journey="bridge">Bridge</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="lock" data-chapter="lock">
+    <div class="panel"><i class="rivet" aria-hidden="true"></i><i class="rivet" aria-hidden="true"></i><i class="rivet" aria-hidden="true"></i><i class="rivet" aria-hidden="true"></i>
+      <h2>Lock your Mac. The ride goes on.</h2>
+      <p>The same journey plays behind the lock screen clock. Unlock, and you sit back down in the carriage on the exact frame you left.</p>
+      <div class="actions">
+        <button class="btn btn-quiet" type="button" id="lock-toggle" aria-pressed="false">Lock</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="cold" data-chapter="cold">
+    <div class="panel"><i class="rivet" aria-hidden="true"></i><i class="rivet" aria-hidden="true"></i><i class="rivet" aria-hidden="true"></i><i class="rivet" aria-hidden="true"></i>
+      <h2>Cold out there.</h2>
+      <p>In snowy worlds the glass mists over by itself and clears again as you warm up. Switch on cold glass whenever you like the look of it.</p>
+      <div class="actions">
+        <button class="btn btn-quiet" type="button" id="cold-toggle" aria-pressed="false">Cold glass</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="steer" data-chapter="steer">
+    <div class="panel"><i class="rivet" aria-hidden="true"></i><i class="rivet" aria-hidden="true"></i><i class="rivet" aria-hidden="true"></i><i class="rivet" aria-hidden="true"></i>
+      <h2>Steer it from the menu bar.</h2>
+      <p>Speed, pause, the next journey, the carriage itself. It all sits in one small menu at the top of your screen. That one up there works too.</p>
+      <div class="actions">
+        <button class="btn btn-quiet" type="button" id="open-menu">Open the menu</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="board" id="download" aria-labelledby="board-title">
+  <div class="cta">
+    <img class="cta-icon" src="media/app-icon.png" alt="The Railpaper app icon" width="200" height="200" loading="lazy">
+    <h2 id="board-title">Take a seat.</h2>
+    <p>Free, for macOS 26 and later. Open the disk image, drag Railpaper into Applications, and the window is yours.</p>
+    <div class="cta-actions">
+      <button class="btn btn-ink download" type="button">Download for Mac</button>
+      <a class="cta-link" href="https://github.com/kunal-png/railpaper/releases">All releases</a>
+    </div>
+  </div>
+</section>
+
+<section class="next" id="next" aria-labelledby="next-title">
+  <div class="next-view" aria-hidden="true"><img src="media/amber-dunes.webp" alt="" width="1800" height="600" loading="lazy"></div>
+  <div class="next-text">
+    <h2 id="next-title">Where to next?</h2>
+    <p>Write yourself a ticket. Put a world on it, or a feature you’d like on board, and we’ll read every one.</p>
+  </div>
+  <form id="request-form" class="ticket" autocomplete="off">
+    <div class="ticket-main">
+      <div class="t-head">
+        <span class="t-brand">Railpaper</span>
+        <fieldset class="t-class">
+          <legend>Class</legend>
+          <label><input type="radio" name="kind" value="Destination" checked><span>World</span></label>
+          <label><input type="radio" name="kind" value="Feature"><span>Feature</span></label>
+        </fieldset>
+      </div>
+      <div class="t-route">
+        <div class="t-from"><span class="t-label">From</span><span class="t-value">Your desk</span></div>
+        <span class="t-arrow" aria-hidden="true"></span>
+        <label class="t-to"><span class="t-label">To</span>
+          <textarea id="idea" name="idea" maxlength="140" rows="1" required placeholder="A night market on stilts" aria-describedby="count"></textarea>
+        </label>
+      </div>
+      <div class="t-meta">
+        <label class="t-name"><span class="t-label">Passenger</span>
+          <input id="passenger" name="name" maxlength="60" placeholder="Your name (optional)">
+        </label>
+        <div><span class="t-label">Date</span><span class="t-value" id="t-date"></span></div>
+        <div><span class="t-label">Train</span><span class="t-value" id="t-train">RP 026</span></div>
+      </div>
+    </div>
+    <div class="ticket-stub">
+      <span class="t-label">Admit one to</span>
+      <p class="stub-to" id="stub-to">Somewhere new</p>
+      <p class="stub-name" id="stub-name"></p>
+      <span id="count" class="stub-count">0 / 140</span>
+      <button class="btn btn-seat punch" type="submit">Punch ticket</button>
+      <span class="stamp" id="stamp" aria-hidden="true"></span>
+      <span class="hole" aria-hidden="true"></span>
+    </div>
+    <p class="form-status" role="status"></p>
+  </form>
+  <p class="next-keys" aria-hidden="true"><kbd>Return</kbd> punches it <span>·</span> <kbd>Shift</kbd> + <kbd>Return</kbd> for a new line</p>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="depot" id="depot" tabindex="0" role="button" aria-label="Send the Railpaper train once round the line">
+    <div class="rails" aria-hidden="true"></div>
+    <div class="train" id="foot-train" aria-hidden="true">
+      <p class="foot-mark"><span>R</span><span>a</span><span>i</span><span class="chimney">l</span><span>p</span><span>a</span><span>p</span><span>e</span><span>r</span></p>
+    </div>
+    <p class="depot-hint" aria-hidden="true">Hover to send it round</p>
+  </div>
+  <div class="foot-row">
+    <p>Every view out of the window is painted by image models. The app only moves the pictures and adds the light.</p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/kunal-png/railpaper">Source on GitHub</a>
+      <a href="https://github.com/kunal-png/railpaper/releases">All releases</a>
+      <a href="#top">Back to your seat</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="download-dialog" aria-labelledby="download-title">
+  <h2 id="download-title">Railpaper for Mac</h2>
+  <p id="download-status" role="status">Looking for the latest release…</p>
+  <div class="dialog-actions">
+    <a id="installer" class="btn btn-seat" hidden>Download the installer</a>
+    <button class="btn btn-quiet" type="button" id="dialog-close">Close</button>
+  </div>
+</dialog>
+</body>
+</html>

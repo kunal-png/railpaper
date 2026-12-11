@@ -1,0 +1,524 @@
+{
+ "version": 1,
+ "tag": "art-v1",
+ "worlds": [
+  {
+   "slug": "amber-dunes",
+   "spec": {
+    "slug": "amber-dunes",
+    "name": "Amber Dunes",
+    "theme": "earth",
+    "ambient": [
+     255,
+     198,
+     160
+    ],
+    "light": 0.85
+   },
+   "files": [
+    {
+     "path": "worlds/amber-dunes/far.png",
+     "size": 1288020,
+     "sha256": "15f22053e5d7fd29f5020d703aa8ec1f6ebe796a339a9aeef19fdbe403a0fdf7"
+    },
+    {
+     "path": "worlds/amber-dunes/mid-1.png",
+     "size": 1141394,
+     "sha256": "94d1a17ad9462021535aaef6f449a00223ec40ce407e4618d4c4036acb81ff96"
+    },
+    {
+     "path": "worlds/amber-dunes/mid-2.png",
+     "size": 1036702,
+     "sha256": "6900b9473e545fdde8feaf5049157b28c7fe782d99559ff63b1a3e9367005905"
+    },
+    {
+     "path": "worlds/amber-dunes/near-1.png",
+     "size": 776989,
+     "sha256": "48bc12248df3fb46cec17753f89c7278f65e06d4887d943513fb4e96e18dccb6"
+    },
+    {
+     "path": "worlds/amber-dunes/near-2.png",
+     "size": 742887,
+     "sha256": "47143b5f26124e11b077e9bc9937ad2441fa40048a6b1940656d1deefcacd66d"
+    },
+    {
+     "path": "worlds/amber-dunes/near-3.png",
+     "size": 716879,
+     "sha256": "b44664b47e21c4ab434c6ef3fa1b19b910bfd7be158ab62ac5f5ce49d73e34ad"
+    },
+    {
+     "path": "worlds/amber-dunes/portal-in.png",
+     "size": 1903502,
+     "sha256": "0aa7fc4251283af09c98513ae0d925975cfe7cea804262577c156894eff97994"
+    },
+    {
+     "path": "worlds/amber-dunes/portal-out.png",
+     "size": 1910525,
+     "sha256": "6b3b52f30727eac58c2e7d643c7b560899f41ab2f2fdd9dd0a0e44148688f6d0"
+    },
+    {
+     "path": "worlds/amber-dunes/sky.png",
+     "size": 1497350,
+     "sha256": "4f2c3b0f76b1dbbc90e40b3037ce295d725fb72bf3ebbcb913a8808bba312bf4"
+    }
+   ]
+  },
+  {
+   "slug": "alpine-meadows",
+   "spec": {
+    "slug": "alpine-meadows",
+    "name": "Alpine Meadows",
+    "cold": 0.25,
+    "theme": "earth",
+    "ambient": [
+     244,
+     246,
+     240
+    ],
+    "light": 1
+   },
+   "files": [
+    {
+     "path": "worlds/alpine-meadows/far.png",
+     "size": 1360633,
+     "sha256": "5a4cfb154680bdab9c3a1c5c5c3ffaf4e027703b10e25fb7d642574a1d9e20d2"
+    },
+    {
+     "path": "worlds/alpine-meadows/mid-1.png",
+     "size": 1743264,
+     "sha256": "dcca335f9ba4ebfbd81f1e25688be52782fe761c1e822d27f76a9dcb355cf7ee"
+    },
+    {
+     "path": "worlds/alpine-meadows/mid-2.png",
+     "size": 1509235,
+     "sha256": "ef15eb3353023f779e4cb034ebb6dba35163c2755e7a3d0d71cb5612adfba084"
+    },
+    {
+     "path": "worlds/alpine-meadows/near-1.png",
+     "size": 1127154,
+     "sha256": "52a19fdb8f974da8e005aa6032780cfebc94f882e6951e0f9f6302cc012c254a"
+    },
+    {
+     "path": "worlds/alpine-meadows/near-2.png",
+     "size": 1097871,
+     "sha256": "ff8eac47cd134689dcc46eb24e2e7b1082e2157ca8ddd412ee216426634ff528"
+    },
+    {
+     "path": "worlds/alpine-meadows/near-3.png",
+     "size": 935292,
+     "sha256": "4be896510610058b00c672d183b5e26c0fa7f4d7407a322cd59c50d6392b8c4c"
+    },
+    {
+     "path": "worlds/alpine-meadows/portal-in.png",
+     "size": 2447737,
+     "sha256": "e4618c5c1d157607127e9bc6be53d1347f9c2ec7101ed868587a2fa2a0da368b"
+    },
+    {
+     "path": "worlds/alpine-meadows/portal-out.png",
+     "size": 2245335,
+     "sha256": "c52690da737b9ea989529d8da1f8f8de312058a86b22774621dcce19fb03dd48"
+    },
+    {
+     "path": "worlds/alpine-meadows/sky.png",
+     "size": 1679166,
+     "sha256": "3ca1131d1e6d93d728c8ea99c60b92080af9ee8c14ae7d3f7d61ee5c116f76f7"
+    }
+   ]
+  },
+  {
+   "slug": "moonlit-pines",
+   "spec": {
+    "slug": "moonlit-pines",
+    "name": "Moonlit Pines",
+    "cold": 0.85,
+    "theme": "earth",
+    "ambient": [
+     96,
+     108,
+     150
+    ],
+    "light": 0.15,
+    "lamp": 1
+   },
+   "files": [
+    {
+     "path": "worlds/moonlit-pines/far.png",
+     "size": 1032424,
+     "sha256": "1219adfac0189e1d8312c3b597d452b1dbf5151ad5ffcca371b6ec7d3ba385fb"
+    },
+    {
+     "path": "worlds/moonlit-pines/mid-1.png",
+     "size": 1121577,
+     "sha256": "2613ab41850e3aeded6669252baa5341ca7f9a72894614ebf3855c7225078102"
+    },
+    {
+     "path": "worlds/moonlit-pines/mid-2.png",
+     "size": 1038581,
+     "sha256": "f7aa4e3d039acd24219e7a4e304d91cdc80aac6debefbd042a0d6f1bea46946e"
+    },
+    {
+     "path": "worlds/moonlit-pines/near-1.png",
+     "size": 725035,
+     "sha256": "edca4ddff16e00360ff491470ce8d08c89744cdbb473e29c4b1979efd34cda87"
+    },
+    {
+     "path": "worlds/moonlit-pines/near-2.png",
+     "size": 607196,
+     "sha256": "70cb78e16dcbea5bf0d8dcb792f15a37a0c065176da49bb74f5beacc4f77fc41"
+    },
+    {
+     "path": "worlds/moonlit-pines/near-3.png",
+     "size": 533483,
+     "sha256": "debcd3688ff4550c5aa0c61f3cc2711fb8f064959d7c2a0a8a3341ad0f50e2c1"
+    },
+    {
+     "path": "worlds/moonlit-pines/portal-in.png",
+     "size": 2158398,
+     "sha256": "531b98105186c2149ca5ffc655434dcc7e5146a940785b3326108211840cb087"
+    },
+    {
+     "path": "worlds/moonlit-pines/portal-out.png",
+     "size": 2012136,
+     "sha256": "0e0c7e56c21083cc30d38a9e9159a2f9788a8cc33ca3a1c029246b5f9589f0f3"
+    },
+    {
+     "path": "worlds/moonlit-pines/sky.png",
+     "size": 1665680,
+     "sha256": "3c39f855df4b1c9a7a26dee1d8001b41ca827bd8084d3a24741fdc390100890a"
+    }
+   ]
+  },
+  {
+   "slug": "spirit-meadow",
+   "spec": {
+    "slug": "spirit-meadow",
+    "name": "Spirit Meadow",
+    "theme": "fantasy",
+    "ambient": [
+     246,
+     244,
+     232
+    ],
+    "light": 1
+   },
+   "files": [
+    {
+     "path": "worlds/spirit-meadow/far.png",
+     "size": 1296983,
+     "sha256": "938d710348cb42cb63a5e168ccd0c5b30b53ff353634c9e057a816c6f59dc1f8"
+    },
+    {
+     "path": "worlds/spirit-meadow/mid-1.png",
+     "size": 1680209,
+     "sha256": "4390baa5fdbd09154ad56cb73fad35df0f4ce8bb7dd223ebeed2690ea6724ea8"
+    },
+    {
+     "path": "worlds/spirit-meadow/mid-2.png",
+     "size": 1586612,
+     "sha256": "783eac7e4e261420eacb96bfdb177259267a427909433068e47eeb425ffd5c41"
+    },
+    {
+     "path": "worlds/spirit-meadow/near-1.png",
+     "size": 1167913,
+     "sha256": "2861031079ec3987d3beb1b3c9865c5806e91c43b83755824863bd863be6bcb4"
+    },
+    {
+     "path": "worlds/spirit-meadow/near-2.png",
+     "size": 1053826,
+     "sha256": "48cdaa38fb7530d90fcc5bfa4d661a0282ee537ea7ebdc3321266e9377e543a2"
+    },
+    {
+     "path": "worlds/spirit-meadow/near-3.png",
+     "size": 988789,
+     "sha256": "20373297b5fd67ff7f70aba6778f2ccbf34e8bf751c6476403105d5ad7a13280"
+    },
+    {
+     "path": "worlds/spirit-meadow/portal-in.png",
+     "size": 2478492,
+     "sha256": "6e95e54d93d8582b433700218c2acdecf8d266be1153bcafa721b1421392fc8c"
+    },
+    {
+     "path": "worlds/spirit-meadow/portal-out.png",
+     "size": 2222738,
+     "sha256": "8dc09eccbc1d12e9c966e879058ec7b3797b219cc84e7dbb073888114ef2de2d"
+    },
+    {
+     "path": "worlds/spirit-meadow/sky.png",
+     "size": 1708069,
+     "sha256": "cd0f4a12ba03d4e952ce3627e99153ee0fd783f1ac1f1339e057c4a5ceb384c6"
+    }
+   ]
+  },
+  {
+   "slug": "drowned-city",
+   "spec": {
+    "slug": "drowned-city",
+    "name": "Drowned City",
+    "cold": 0.2,
+    "theme": "ruin",
+    "ambient": [
+     196,
+     204,
+     210
+    ],
+    "light": 0.45
+   },
+   "files": [
+    {
+     "path": "worlds/drowned-city/far.png",
+     "size": 1453677,
+     "sha256": "16543f11a64d4d7dcd0dd247c7ae795291a7be7240c6711b0567e7850729f7ed"
+    },
+    {
+     "path": "worlds/drowned-city/mid-1.png",
+     "size": 1345253,
+     "sha256": "61c64708c75a26b89c2637cc92fe99930f6767792efc798fb46a43e7dc4c9626"
+    },
+    {
+     "path": "worlds/drowned-city/mid-2.png",
+     "size": 1227311,
+     "sha256": "3f0c15fe4c3d03b894881d774fba8592d87ee491c4c4c62503ca4041b8951c41"
+    },
+    {
+     "path": "worlds/drowned-city/near-1.png",
+     "size": 707023,
+     "sha256": "59b4524056e3431318fb0e254f9c984fbc5fef02131858af09a4358f62a5a3c6"
+    },
+    {
+     "path": "worlds/drowned-city/near-2.png",
+     "size": 609170,
+     "sha256": "0126b4f60ada6698caaf51eae765a0e4078f1f9e962f1fa51a3ef8767fbe48e5"
+    },
+    {
+     "path": "worlds/drowned-city/near-3.png",
+     "size": 487684,
+     "sha256": "7cb9951a9fa5a5924400c8bf0713a5f12fdbd13e91aea26c5f499a5561c5a8aa"
+    },
+    {
+     "path": "worlds/drowned-city/portal-in.png",
+     "size": 2782901,
+     "sha256": "41b0bb6f044a0449e711bf1a24e890de2c11613a3a021b6f33b2ce0452ba3243"
+    },
+    {
+     "path": "worlds/drowned-city/portal-out.png",
+     "size": 2440870,
+     "sha256": "33a203982ea1b0ea0b4f63a730b91d8085266b58ae63cc5bdcdffb47a31df5fd"
+    },
+    {
+     "path": "worlds/drowned-city/sky.png",
+     "size": 1643958,
+     "sha256": "d735a3b65acd8ca4330c687c7a680903bffd7690505bc9b60dac4a16e8115cf7"
+    }
+   ]
+  },
+  {
+   "slug": "lunar-line",
+   "spec": {
+    "slug": "lunar-line",
+    "name": "Lunar Line",
+    "cold": 0.5,
+    "theme": "space",
+    "ambient": [
+     200,
+     206,
+     220
+    ],
+    "light": 0.55
+   },
+   "files": [
+    {
+     "path": "worlds/lunar-line/far.png",
+     "size": 1772622,
+     "sha256": "2a39d941baebfeef6c991e16ec195e3fc5e4efb1d5839aad5009f1829fd5f118"
+    },
+    {
+     "path": "worlds/lunar-line/mid-1.png",
+     "size": 1898717,
+     "sha256": "7d9298a5791e6f2f59b0cc1e1c39625a1eb50ba4a02ca5c56b3b08b7e23a11fa"
+    },
+    {
+     "path": "worlds/lunar-line/mid-2.png",
+     "size": 1871570,
+     "sha256": "164d811dae5dfc6a75328fa035c4d5f70b035ce282b1c9003280acfe59e85fed"
+    },
+    {
+     "path": "worlds/lunar-line/near-1.png",
+     "size": 878832,
+     "sha256": "bef43afbaf233128d84b1317d075a60b2b69430d2fe36514b1fb1ba44b8a29f3"
+    },
+    {
+     "path": "worlds/lunar-line/near-2.png",
+     "size": 815340,
+     "sha256": "dfb50336b22343f898d8c8f055a449cc2a46484d2e93ea1f764066d5b672d656"
+    },
+    {
+     "path": "worlds/lunar-line/near-3.png",
+     "size": 771604,
+     "sha256": "18c2dbe56330c0240f07180d383ff3a08352d7a8330e6466db14ffee09cd9aa1"
+    },
+    {
+     "path": "worlds/lunar-line/portal-in.png",
+     "size": 2588553,
+     "sha256": "bff524a41a09fd09716117a527ed27bae023a53411cda9112475e7bb2c5fa6d3"
+    },
+    {
+     "path": "worlds/lunar-line/portal-out.png",
+     "size": 2419680,
+     "sha256": "c771175a20095b504f492fb3566920cba97807b478f3cc916230efdf5c2fb4a6"
+    },
+    {
+     "path": "worlds/lunar-line/sky.png",
+     "size": 268199,
+     "sha256": "e31eff9a28d9aea0046868e9c9af823c024b1039f30ac691139e2d19d8f6d3e5"
+    }
+   ]
+  }
+ ],
+ "shared": [
+  {
+   "path": "cabin.png",
+   "size": 1410206,
+   "sha256": "5da97d6967d6f222f70f853ea7909036b7a4b41f8ef0f31fb1c84b3666e38dd5"
+  },
+  {
+   "path": "cabin-night.png",
+   "size": 1318325,
+   "sha256": "2325d362049c00ee3d66ec9744d09d4589a918924ecdc579e1a118483ae5e8e6"
+  },
+  {
+   "path": "glass-wear.png",
+   "size": 367085,
+   "sha256": "29a47653f850f161ebdcc0c02e7055994707cade7f29b691895d622ffa3017e1"
+  },
+  {
+   "path": "condensation.png",
+   "size": 541468,
+   "sha256": "13eab33d00c8221f46f237eca0d0bc944e17a49cba9b3e3eb30d407b105583e9"
+  },
+  {
+   "path": "bridge.png",
+   "size": 2419353,
+   "sha256": "d04557a7d6095ac97d162b46df3d56d395a458fed3ec7369c1822515dd543cec"
+  },
+  {
+   "path": "portal.png",
+   "size": 2166159,
+   "sha256": "3f95674b27763c42588299e35bae9ec1d0ee5dfaef41190f59a7925d332acee7"
+  },
+  {
+   "path": "tunnel.png",
+   "size": 2730083,
+   "sha256": "4919372f5a0eefec1ed0a5b58ce5ac93489bd3d2cbad47df81fda3f48212c872"
+  },
+  {
+   "path": "station-earth-back.png",
+   "size": 3105584,
+   "sha256": "da15420390db8e1196896f9d0f2db3752e59c9dd3b890b45e9956057b9640e30"
+  },
+  {
+   "path": "station-earth-front.png",
+   "size": 1454870,
+   "sha256": "616477459b56aac88d9430813e5f5eba322b13adff0ec360fbe1bc375f3ba195"
+  },
+  {
+   "path": "station-fantasy-back.png",
+   "size": 3558302,
+   "sha256": "8d7ff5af0295f2be94744818a489bf44873874a3edb47b5c2305e51a1e20ed01"
+  },
+  {
+   "path": "station-fantasy-front.png",
+   "size": 1799960,
+   "sha256": "7c6d54c3b7ecda4ef5d90a0a21ce8a03a9d6b667befb09ff6a5fc8496935670e"
+  },
+  {
+   "path": "station-ruin-back.png",
+   "size": 3265880,
+   "sha256": "fd10fc8edc42e412a770688a60e0384b8c0425fc1703204bf5c37b08d2b60113"
+  },
+  {
+   "path": "station-ruin-front.png",
+   "size": 1748111,
+   "sha256": "c46e8e8a0b54d112d8f939b805eadbdf4aa548f94545297ce1d5298570d0d439"
+  },
+  {
+   "path": "station-space-back.png",
+   "size": 2642190,
+   "sha256": "8b5955bfa86ffb2b6a7d67900f186af3c4ba324d4849bd5e1b338a17396ad400"
+  },
+  {
+   "path": "station-space-front.png",
+   "size": 1694067,
+   "sha256": "bea7c888792c7aedb6986bdd1499c65d3e193ea80833bd22fc9ad0b460c30687"
+  },
+  {
+   "path": "tunnels/aquarium/1.png",
+   "size": 1824747,
+   "sha256": "9da512acf46715368d508033e5c0d44066544de9456770f4e829123a6ceacb1f"
+  },
+  {
+   "path": "tunnels/aquarium/2.png",
+   "size": 1797874,
+   "sha256": "819ed28830b6ef4614cc9849370c8fab1ff8bee4ade38b0ec7e52f6a2adaf777"
+  },
+  {
+   "path": "tunnels/brick/1.png",
+   "size": 2505228,
+   "sha256": "11b0ffae246ffc5a12ab0984a28273a1eea9e6cb0eb64184d00b7ac4b5de4849"
+  },
+  {
+   "path": "tunnels/brick/2.png",
+   "size": 2361024,
+   "sha256": "eaf3afb72e2319b7493ed42f36179c2590bf05d578dc4c4fb3c4a8faf5fc753a"
+  },
+  {
+   "path": "tunnels/cave/1.png",
+   "size": 2651998,
+   "sha256": "56591dd2fcf7409b160514db9c17d5289e676263f3415c2dd83c1c5d4f19b422"
+  },
+  {
+   "path": "tunnels/cave/2.png",
+   "size": 2651987,
+   "sha256": "04ca3a84353fa4a968a4ea3cae764beb6f9f6ec4ef9794acf5979b75f26b6e47"
+  },
+  {
+   "path": "tunnels/crystal/1.png",
+   "size": 2621239,
+   "sha256": "ae2486e04bd17bac20bb2e0dbd2cbd19381b9033ba5d89eff30553f1d793ed46"
+  },
+  {
+   "path": "tunnels/crystal/2.png",
+   "size": 2496296,
+   "sha256": "fede39649ca6d1c6cb6f4d306d991e451c04fc8e912b3b318752c8783cf74520"
+  },
+  {
+   "path": "tunnels/graffiti/1.png",
+   "size": 2785654,
+   "sha256": "0416ea81dc600a765b1a167f3f28f7d35d1fae8fcde5d03c2e9a08836e491bd1"
+  },
+  {
+   "path": "tunnels/graffiti/2.png",
+   "size": 2907243,
+   "sha256": "8308800663da897261be0a7227bad32bd0cd968fe151f22559f37857544b884f"
+  },
+  {
+   "path": "tunnels/ice/1.png",
+   "size": 2568953,
+   "sha256": "bf62f6a792b039fa61118691d5de65248872cd5808d5ceeac18ebb48645f3530"
+  },
+  {
+   "path": "tunnels/ice/2.png",
+   "size": 2586237,
+   "sha256": "24125381f94e96f3ee50338ff37602d391f630e81e9bdb24eb09923db1e7ec8d"
+  },
+  {
+   "path": "tunnels/lava/1.png",
+   "size": 2950323,
+   "sha256": "a1fdb91011560addb9703504e3500dbe116ab73c2bf5eda479ee65cde0b3134a"
+  },
+  {
+   "path": "tunnels/lava/2.png",
+   "size": 2758345,
+   "sha256": "bd6ae999910bda02e396e6fa07d2f54b4cd965e9f732d703f164b0d76dee9a66"
+  }
+ ]
+}

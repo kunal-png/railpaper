@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Railpaper ride</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0c0f0e; overflow: hidden; }
+  canvas { display: block; }
+  #missing { display: none; }
+</style>
+<script>
+  // The real Railpaper engine, hosted for the website.
+  // Art: ?assets=<base> (the page passes local /art or jsDelivr). The engine asks
+  // for <base>/railpaper.json to learn which files exist; we answer it from the
+  // signed art manifest, trimmed to a lean set so a visit stays light.
+  (() => {
+    const q = new URLSearchParams(location.search);
+    const base = q.get('assets') || 'assets';
+    const SHARED = new Set([
+      'cabin.png', 'cabin-night.png', 'glass-wear.png', 'condensation.png', 'bridge.png',
+      'station-earth-back.png', 'station-earth-front.png',
+      'tunnels/cave/1.png', 'tunnels/cave/2.png', 'tunnels/ice/1.png', 'tunnels/ice/2.png',
+      'tunnels/crystal/1.png', 'tunnels/crystal/2.png',
+    ]);
+    const nativeFetch = window.fetch.bind(window);
+    window.fetch = (input, init) => {
+      const url = typeof input === 'string' ? input : input.url;
+      if (url === base + '/railpaper.json') {
+        return nativeFetch(base + '/manifest.json').then((r) => r.json()).then((m) => {
+          const files = m.shared.map((f) => f.path).filter((p) => SHARED.has(p));
+          for (const w of m.worlds) for (const f of w.files) files.push(f.path);
+          const body = JSON.stringify({ worlds: m.worlds.map((w) => ({ slug: w.slug, spec: w.spec })), files });
+          return new Response(body, { headers: { 'Content-Type': 'application/json' } });
+        });
+      }
+      return nativeFetch(input, init);
+    };
+    // Art may come from another origin (jsDelivr); ask for it with CORS so the
+    // engine can still read pixels where it needs to.
+    const NativeImage = window.Image;
+    window.Image = function (w, h) { const i = new NativeImage(w, h); i.crossOrigin = 'anonymous'; return i; };
+  })();
+</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="missing" hidden></div>
+<script type="module" src="engine/main.js"></script>
+</body>
+</html>

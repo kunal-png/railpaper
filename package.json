@@ -1,0 +1,15 @@
+{
+  "name": "otherworldz",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 5173",
+    "assets": "node scripts/gen-assets.mjs",
+    "test": "node --test scripts/test/*.test.mjs",
+    "release-art": "node scripts/release-art.mjs",
+    "site": "python3 scripts/serve-site.py"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

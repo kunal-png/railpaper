@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key><string>com.railpaper.app</string>
+  <key>CFBundleName</key><string>Railpaper</string>
+  <key>CFBundleDisplayName</key><string>Railpaper</string>
+  <key>CFBundleExecutable</key><string>Railpaper</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>__VERSION__</string>
+  <key>CFBundleVersion</key><string>__BUILD__</string>
+  <key>CFBundleIconFile</key><string>AppIcon</string>
+  <key>LSMinimumSystemVersion</key><string>26.0</string>
+  <key>LSUIElement</key><true/>
+  <key>LSApplicationCategoryType</key><string>public.app-category.lifestyle</string>
+  <key>NSHumanReadableCopyright</key><string>Free to share.</string>
+  <key>SUFeedURL</key><string>https://github.com/kunal-png/railpaper/releases/latest/download/appcast.xml</string>
+  <key>SUPublicEDKey</key><string>__SPARKLE_KEY__</string>
+  <key>SUEnableAutomaticChecks</key><true/>
+  <key>SUScheduledCheckInterval</key><integer>86400</integer>
+</dict>
+</plist>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Otherworldz: an endless train</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: default; }
+  canvas { display: block; }
+  #missing { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; color: #e9e2d6;
+    font: 15px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
+  #missing[hidden] { display: none; }
+  #missing code { color: #fff; background: #1e2624; padding: 6px 10px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="missing" hidden>
+  <p>No painted worlds yet.</p>
+  <code>GEMINI_API_KEY=… npm run assets</code>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
