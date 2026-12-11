@@ -7,7 +7,7 @@
 #   - the Sparkle update key (made by Sparkle's generate_keys, in the keychain)
 #
 #   scripts/release-app.sh 1.0.0 1
-# Output: build/Railpaper-<version>.dmg and build/appcast.xml. Upload both to a
+# Output: build/Railpaper-<version>.dmg, build/Railpaper.dmg and build/appcast.xml. Upload all three to a
 # GitHub Release of kunal-png/railpaper (the feed URL is .../releases/latest/download/appcast.xml).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -60,4 +60,5 @@ cat > "$ROOT/build/appcast.xml" <<XML
   </channel>
 </rss>
 XML
-echo "done: $DMG and build/appcast.xml"
+cp "$DMG" "$ROOT/build/Railpaper.dmg"   # same file under a fixed name: releases/latest/download/Railpaper.dmg
+echo "done: $DMG, build/Railpaper.dmg and build/appcast.xml"
